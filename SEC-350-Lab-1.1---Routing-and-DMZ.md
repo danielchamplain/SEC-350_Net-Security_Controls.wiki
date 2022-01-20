@@ -23,7 +23,7 @@ Using rw01's web browser, go to champlain.edu.  Take a screenshot that shows you
    
 ## Add interface:  
   
-go into the edit settings page on vSphere and add interface  
+Go into the edit settings page on vSphere and add interface  
 edit the interfaces so  
 1 is WAN  
 2 is DMZ  
@@ -73,6 +73,7 @@ commit
 save  
   
 ## Set Static Route:  
+  
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2  
 set system name-server 10.0.17.2  
 commit  
@@ -83,10 +84,40 @@ ping -c1 google.com
 Successfully ping google.com and provide a screenshot similar to the one below.
 
   
-On to WEB01  
-
+# On to WEB01:  
   
+## Add User:
+adduser daniel  
+passwd daniel  
+Password123  
+usermod -aG wheel daniel  
+  
+## Set-Hostname:
+hostnamectl set-hostname web01-daniel  
 
+## Set Network:
+
+nmtui  
+In the connection make the IPv4 Manual  
+Add address 172.16.50.3/29
+  
+## Configure Nat and DNS forwarding on fw01-daniel:
+  
+configure
+set nat source rule 10 description "NAT FROM DMZ to WAN"  
+set nat source rule 10 outbound-interface eth0  
+set nat source rule 10 source address 172.16.50.0/29  
+set nat source rule 10 translation address masquerade  
+commit  
+save  
+  
+## Set DNS forwarding:
+
+set service dns forwarding listen-address 172.16.50.2  
+set service dns forwarding allow-from 172.16.50.0/29  
+set service dns forwarding system  
+commit  
+save  
 
 
 
