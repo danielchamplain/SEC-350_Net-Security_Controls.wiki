@@ -19,6 +19,38 @@ edit the interfaces so
 1 is WAN  
 2 is DMZ  
 3 is LAN  
+  
+Login to the Vyos with vyos/Ch@mpl@1n!22  
+configure  
+set system login user daniel full-name daniel  
+set system login user daniel authentication plaintext-password Password123 
+commit  
+save  
+  
+set system host-name fw01-daniel
+commit  
+save  
+exit   
+exit  
+  
+login with  
+daniel/Password123  
+configure  
+  
+delete interfaces ethernet eth0 address dhcp  
+delete interfaces ethernet eth1 address dhcp  
+commit  
+save  
+  
+set interfaces ethernet eth0 description SEC350-WAN  
+set interfaces ethernet eth0 address 10.0.17.149/24  
+commit  
+save  
+  
+
+
+
+
 
 
 
