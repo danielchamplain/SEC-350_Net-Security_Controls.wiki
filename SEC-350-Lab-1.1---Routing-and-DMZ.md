@@ -47,9 +47,26 @@ set interfaces ethernet eth0 address 10.0.17.149/24
 commit  
 save  
   
+set interfaces ethernet eth0 description SEC350-DMZ  
+set interfaces ethernet eth0 address 172.16.50.2/29  
+commit  
+save  
+  
+set interfaces ethernet eth0 description SEC350-LAN  
+set interfaces ethernet eth0 address 172.16.150.2/24   
+commit  
+save  
+  
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2  
+set system name-server 10.0.17.2  
+commit  
+save  
+  
+ping -c1 google.com  
+  
+On to WEB01  
 
-
-
+  
 
 
 
